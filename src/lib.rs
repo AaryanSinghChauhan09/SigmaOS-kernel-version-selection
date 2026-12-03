@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-kernel-version-selection: kernel version selection component model.
 //!
 //! Real implementation: versions, events, validation, deterministic storage.
