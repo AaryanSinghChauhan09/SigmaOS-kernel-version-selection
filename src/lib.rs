@@ -125,17 +125,15 @@ pub fn scan_boot(boot_dir: &Path) -> Result<Vec<KernelImage>, KernelError> {
         let Some(sfx) = suffix_of(fname) else {
             continue;
         };
-        let version = if modules_root.join(&sfx).is_dir() {
-            sfx.clone()
-        } else if !sfx.is_empty() {
-            sfx.clone()
-        } else {
+        let version = if sfx.is_empty() {
             // bare vmlinuz — resolve symlink target name if possible
             std::fs::read_link(ent.path())
                 .ok()
                 .and_then(|t| t.file_name().map(|s| s.to_string_lossy().into_owned()))
                 .and_then(|n| suffix_of(&n).filter(|s| !s.is_empty()))
                 .unwrap_or_default()
+        } else {
+            sfx.clone()
         };
         let initrd = find_companion(boot_dir, &["initrd.img", "initramfs", "initrd"], &sfx);
         let config = find_companion(boot_dir, &["config-"], &sfx);
