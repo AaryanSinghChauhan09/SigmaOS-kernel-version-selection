@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-kernel-version-selection — installed-kernel inventory CLI.
 //!
 //! Commands:
