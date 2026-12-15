@@ -19,23 +19,28 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-kernel-version-selection <command>\n\
+const USAGE: &str = "usage: sigmaos-kernel-version-selection <command>\n\
          \n\
          commands:\n\
          \x20 list\n\
          \x20 current\n\
          \x20 default\n\
-         \x20 entry NAME [OPTIONS]"
-    );
+         \x20 entry NAME [OPTIONS]";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.is_empty() || args[0] == "-h" || args[0] == "--help" {
-        usage();
+        help();
     }
     let ks = KernelSelection::new();
     match args[0].as_str() {
