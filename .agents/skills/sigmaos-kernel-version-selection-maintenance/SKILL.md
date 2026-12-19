@@ -1,6 +1,6 @@
 ---
 name: sigmaos-kernel-version-selection-maintenance
-description: Maintain SigmaOS-kernel-version-selection (system): kernel version selection
+description: "Maintain SigmaOS-kernel-version-selection (system): kernel version selection"
 ---
 
 # SigmaOS-kernel-version-selection Maintenance & Parity Skill
