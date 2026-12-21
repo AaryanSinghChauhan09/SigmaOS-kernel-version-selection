@@ -7,7 +7,7 @@ description = "kernel version selection"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-kernel-version-selection"]
 depends_on = []
 
 [maturity]
