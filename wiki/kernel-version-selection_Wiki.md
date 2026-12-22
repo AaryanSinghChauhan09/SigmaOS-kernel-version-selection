@@ -4,7 +4,7 @@ kernel version selection
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-kernel-version-selection`
 - **Maturity:** Implemented
 - **Language:** rust
 
